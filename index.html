@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Panchami</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f9c5d1, #e0bbff);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow: hidden;
+      color: #4b0082;
+    }
+
+    .box {
+      max-width: 700px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      min-height: 50px;
+      opacity: 0;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.6;
+      min-height: 35px;
+      opacity: 0;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 18px;
+      background: #f06292;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ec407a;
+    }
+
+    .final {
+      font-size: 44px;
+      animation: glow 2s ease-in-out infinite alternate, pop 1s ease;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #f06292; }
+      to { text-shadow: 0 0 30px #f8bbd0; }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Special animations for each line */
+    .fade-in { animation: fadein 1s forwards; }
+    .slide-left { animation: slideleft 1s forwards; }
+    .slide-right { animation: slideright 1s forwards; }
+    .fade-up { animation: fadeup 1s forwards; }
+
+    @keyframes fadein { to { opacity: 1; } }
+    @keyframes slideleft { to { transform: translateX(0); opacity:1; } }
+    @keyframes slideright { to { transform: translateX(0); opacity:1; } }
+    @keyframes fadeup { to { transform: translateY(0); opacity:1; } }
+
+    h1.slide-left, p.slide-left { transform: translateX(-50px); }
+    h1.slide-right, p.slide-right { transform: translateX(50px); }
+    h1.fade-up, p.fade-up { transform: translateY(30px); }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+      opacity: 0.8;
+      border-radius: 50%;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkleAnim linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      50% { opacity: 1; transform: translateY(50px) scale(1); }
+      100% { opacity: 0; transform: translateY(100px) scale(0.5); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_02e39f25b4.mp3?filename=happy-birthday-14827.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box">
+    <h1 id="text"></h1>
+    <p id="subtext"></p>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <script>
+    // Sparkles creation
+    function createSparkles() {
+      for(let i=0;i<50;i++){
+        const s = document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.left = Math.random()*100 + "vw";
+        s.style.top = Math.random()*100 + "vh";
+        s.style.animationDuration = 2 + Math.random()*3 + "s";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),5000);
+      }
+    }
+    setInterval(createSparkles, 500);
+
+    // All steps including first intro
+    const steps = [
+      { title:"Hi Panchami 🌸", sub:"Click Next for your birthday surprise!", animation:"fade-in" },
+      { title:"Today is your special day 🎀", sub:"A day to celebrate you and your wonderful smile.", animation:"fade-in" },
+      { title:"I just want to say 💖", sub:"May this year bring you joy, calm, and lovely moments every day.", animation:"slide-left" },
+      { title:"And one more thing ✨", sub:"You deserve all the happiness and wonderful things in life.", animation:"slide-right" },
+      { title:"HAPPY BIRTHDAY PANCHAMI 🎉🎂", sub:"Keep shining, keep smiling, and enjoy your special day to the fullest.", animation:"fade-up", final:true }
+    ];
+
+    let step = 0;
+    const textEl = document.getElementById("text");
+    const subEl = document.getElementById("subtext");
+    const btn = document.getElementById("nextBtn");
+    const music = document.getElementById("bgm");
+
+    function typeText(element, text, speed=50) {
+      element.innerHTML = "";
+      let i = 0;
+      const interval = setInterval(()=> {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length) clearInterval(interval);
+      }, speed);
+    }
+
+    function createConfetti() {
+      for(let i=0;i<120;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random()*100+"vw";
+        confetti.style.animationDuration = 2 + Math.random()*3 + "s";
+        confetti.style.background = ["#f06292","#f8bbd0","#ba68c8","#ce93d8","#ffd54f","#81d4fa"][Math.floor(Math.random()*6)];
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),5000);
+      }
+    }
+
+    // Display first step immediately
+    window.onload = function() {
+      typeText(textEl, steps[0].title);
+      typeText(subEl, steps[0].sub, 30);
+      textEl.className = steps[0].animation;
+      subEl.className = steps[0].animation;
+    }
+
+    btn.addEventListener("click", function(){
+      if(step===0) music.play(); // start music on first click
+
+      step++;
+      if(step >= steps.length) return;
+
+      const current = steps[step];
+      textEl.className = current.animation;
+      subEl.className = current.animation;
+      typeText(textEl, current.title);
+      typeText(subEl, current.sub, 30);
+
+      if(current.final){
+        textEl.classList.add("final");
+        btn.style.display = "none";
+        createConfetti();
+      }
+    });
+  </script>
+
+</body>
+</html>
